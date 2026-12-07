@@ -17,13 +17,11 @@ export default function HomePage() {
       </div>
 
       {/* CTAs */}
-      <div className="flex flex-wrap justify-center gap-4">
-        <Link href="/splits/new" className="btn-primary px-6 py-3 text-base">
-          Create a Split
-        </Link>
-        <Link href="/streams/new" className="btn-secondary px-6 py-3 text-base">
-          Create a Stream
-        </Link>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link href="/splits/new"   className="btn-primary  px-6 py-3 text-base">Create a Split</Link>
+        <Link href="/streams/new"  className="btn-secondary px-6 py-3 text-base">Create a Stream</Link>
+        <Link href="/splits/claim" className="btn-secondary px-6 py-3 text-base">Claim Splits</Link>
+        <Link href="/streams/claim" className="btn-secondary px-6 py-3 text-base">Claim Streams</Link>
       </div>
 
       {/* Feature cards */}
@@ -39,7 +37,7 @@ export default function HomePage() {
           <h2 className="font-semibold text-brand-400 mb-2">🌊 Token Streams</h2>
           <p className="text-sm text-slate-400">
             Lock tokens with cliff + linear vesting. The recipient earns
-            token-per-second in real time. Cancel at any point to refund
+            tokens per second in real time. Cancel anytime to refund
             the unvested portion.
           </p>
         </div>
@@ -50,6 +48,38 @@ export default function HomePage() {
             CSV export for accounting.
           </p>
         </div>
+      </div>
+
+      {/* Workflow */}
+      <div className="w-full max-w-3xl text-left">
+        <h2 className="text-lg font-semibold text-slate-300 mb-4">How it works</h2>
+        <ol className="space-y-3 text-sm text-slate-400">
+          <li className="flex gap-3">
+            <span className="text-brand-500 font-bold w-6 shrink-0">1.</span>
+            <span>Connect your Freighter wallet on Stellar Testnet.</span>
+          </li>
+          <li className="flex gap-3">
+            <span className="text-brand-500 font-bold w-6 shrink-0">2.</span>
+            <span>
+              Create a <strong className="text-slate-200">Split Pool</strong> — assign recipients and their
+              percentage allocations. Anyone can deposit into it.
+            </span>
+          </li>
+          <li className="flex gap-3">
+            <span className="text-brand-500 font-bold w-6 shrink-0">3.</span>
+            <span>
+              Or launch a <strong className="text-slate-200">Token Stream</strong> — lock an amount with a
+              cliff and end date. The recipient claims vested tokens in real time.
+            </span>
+          </li>
+          <li className="flex gap-3">
+            <span className="text-brand-500 font-bold w-6 shrink-0">4.</span>
+            <span>
+              Visit the <strong className="text-slate-200">Dashboard</strong> to view indexed activity and
+              download a CSV accounting statement.
+            </span>
+          </li>
+        </ol>
       </div>
     </div>
   );
