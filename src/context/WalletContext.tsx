@@ -11,10 +11,9 @@ import React, {
 import {
   StellarWalletsKit,
   WalletNetwork,
-  WalletType,
   FreighterModule,
-  xBullModule,
-  LobstrModule,
+  FREIGHTER_ID,
+  type ISupportedWallet,
 } from '@creit.tech/stellar-wallets-kit';
 import { STELLAR_NETWORK } from '@/lib/config';
 
@@ -52,12 +51,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
     const instance = new StellarWalletsKit({
       network,
-      selectedWalletId: WalletType.FREIGHTER,
-      modules: [
-        new FreighterModule(),
-        new xBullModule(),
-        new LobstrModule(),
-      ],
+      selectedWalletId: FREIGHTER_ID,
+      modules: [new FreighterModule()],
     });
     setKit(instance);
 
@@ -71,7 +66,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setConnecting(true);
     try {
       await kit.openModal({
-        onWalletSelected: async (option) => {
+        onWalletSelected: async (option: ISupportedWallet) => {
           kit.setWallet(option.id);
           const { address: addr } = await kit.getAddress();
           setAddress(addr);
